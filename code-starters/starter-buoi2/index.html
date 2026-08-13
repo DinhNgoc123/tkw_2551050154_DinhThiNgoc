@@ -566,25 +566,25 @@
          Mẹo: <dt> phải đứng TRƯỚC <dd> cho đúng ngữ nghĩa, nhưng
          nhìn thì con số phải nằm trên → dùng order-2 cho <dt>.
          ========================================================= -->
-    <section aria-labelledby="solieu-title">
-      <h2 id="solieu-title" class="sr-only">Số liệu quản lý</h2>
-      <dl>
-        <div>
-          <dt>Đơn hàng được quản lý</dt>
-          <dd>340</dd>
-        </div>
-        <div>
-          <dt>Doanh thu được theo dõi</dt>
-          <dd>24/7</dd>
-        </div>
-        <div>
-          <dt>Thời gian sử lý đơn</dt>
-          <dd>1 phút</dd>
-        </div>
-      </dl>
-    </section>
+<section aria-labelledby="solieu-title">
+  <h2 id="solieu-title" class="sr-only">Số liệu quản lý</h2>
 
+  <dl class="grid sm:grid-cols-3 sm:divide-x sm:divide-line">
 
+    <div class="flex flex-col items-center px-5 py-8">
+      <dt class="order-2 mt-2 text-sm text-muted">Đơn hàng được quản lý</dt>
+      <dd class="text-4xl font-extrabold text-brand-600">340</dd>
+    </div>
+    <div class="flex flex-col items-center px-5 py-8">
+      <dt class="order-2 mt-2 text-sm text-muted">Doanh thu được theo dõi</dt>
+      <dd class="text-4xl font-extrabold text-brand-600">24/7</dd>
+    </div>
+    <div class="flex flex-col items-center px-5 py-8">
+      <dt class="order-2 mt-2 text-sm text-muted">Thời gian xử lý đơn</dt>
+      <dd class="text-4xl font-extrabold text-brand-600">1 phút</dd>
+    </div>
+  </dl>
+</section>
     <!-- === BUỔI 2 · Tiết 3 — CẢM NHẬN ==========================
          Gợi ý: đặt ba <figure> trong một grid, mỗi cái dùng "card".
          Buổi 4 sẽ biến khối này thành slider chạy được, nên GIỮ
