@@ -1,0 +1,145 @@
+/* ============================================================
+   src/input.css  —  KẾT QUẢ BUỔI 1
+   ------------------------------------------------------------
+   Mọi màu, phông chữ, bo góc của dự án khai báo MỘT LẦN ở đây.
+   Trong HTML tuyệt đối không viết bg-[#14705a].
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* Dark mode theo class trên thẻ <html>.
+   Khai báo sẵn từ buổi 1, đến buổi 3 mới dùng tới. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ============================================================
+   DESIGN TOKEN  —  trích từ Figma ở tiết 1
+   ------------------------------------------------------------
+   TODO: nếu bạn làm sản phẩm khác, thay toàn bộ giá trị dưới đây
+   bằng bảng token bạn đã đọc từ Figma. Đổi ở đây là cả trang đổi
+   theo, không phải sửa từng file HTML.
+   ============================================================ */
+@theme {
+/* Màu thương hiệu: nâu cà phê */
+  --color-brand-50:  #FFF8F0;
+  --color-brand-100: #F5E6D3;
+  --color-brand-500: #A16207;
+  --color-brand-600: #8B4513;
+  --color-brand-700: #6F3410;
+  --color-brand-900: #3B1F0B;
+
+
+  /* Màu nhấn: xanh lá cho trạng thái / quản lý */
+  --color-accent-300: #86EFAC;
+  --color-accent-400: #4ADE80;
+  --color-accent-500: #22C55E;
+
+
+  /* Chữ và nền */
+  --color-ink:          #FEFCE8;
+  --color-ink-invert:   #292524;
+  --color-muted:        #D6D3D1;
+  --color-muted-invert: #78716C;
+  --color-line:         #44403C;
+  --color-line-invert:  #D6D3D1;
+
+  --color-surface:      #29201B;
+  --color-surface-alt:  #3A2C24;
+  --color-surface-dark: #1C1917;
+  --color-surface-dark-alt: #44403C;
+
+
+/* Phông chữ */
+--font-display: "Be Vietnam Pro", system-ui, sans-serif;
+--font-body:    "Inter", system-ui, sans-serif;
+
+/* Bo góc */
+--radius-card: 0.875rem;
+--radius-pill: 999px;
+}
+
+
+/* ============================================================
+   LỚP NỀN
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;   /* chừa chỗ cho navbar dính */
+  }
+
+  body {
+    @apply bg-surface text-ink font-body antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Người dùng bàn phím phải luôn nhìn thấy mình đang ở đâu.
+     Khai báo một lần ở đây, cả dự án được lợi. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+
+/* ============================================================
+   COMPONENT
+   ------------------------------------------------------------
+   Quy tắc: một mẫu chỉ đưa vào đây khi lặp lại TỪ 3 LẦN TRỞ LÊN.
+   Buổi 3 sẽ bổ sung thêm khi dựng trang thứ hai và thứ ba.
+
+   Cách dùng: GHÉP class ở HTML  →  class="btn btn-primary"
+   KHÔNG viết .btn-primary { @apply btn ... } vì trong Tailwind v4
+   cách đó dễ gãy.
+   ============================================================ */
+@layer components {
+
+  /* Container chuẩn của mọi section, dùng cho toàn bộ trang */
+  .section {
+    @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-28;
+  }
+
+  /* Dòng chữ nhỏ in hoa nằm trên mỗi tiêu đề section */
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5
+           text-sm font-semibold transition-colors duration-150
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-ghost   { @apply border border-line text-ink hover:bg-surface-alt; }
+  .btn-lg      { @apply px-7 py-3.5 text-base; }
+
+  /* Thẻ dùng chung — buổi 2 dùng cho tính năng và bảng giá */
+  .card {
+    @apply rounded-card border border-line bg-surface p-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-xs font-semibold;
+  }
+
+  /* ----------------------------------------------------------
+     KHỐI ĐẶC TRƯNG của sản phẩm này: tờ phiếu cân giấy, mép dưới
+     có đường răng cưa như phiếu xé từ cuốn biên lai.
+     Cả trang chỉ dùng MỘT chi tiết táo bạo, còn lại giữ kỷ luật.
+     Sản phẩm của bạn cũng nên có một khối tương tự — và chỉ một.
+     ---------------------------------------------------------- */
+  .ticket {
+    @apply relative rounded-card border border-line bg-surface p-6 shadow-xl;
+  }
+  .ticket::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-2 h-4;
+    background-image: radial-gradient(
+      circle at 6px 0, transparent 6px, var(--color-surface) 6px
+    );
+    background-size: 12px 12px;
+    background-repeat: repeat-x;
+  }
+}
