@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bảng giá — Coffee Manager</title>
+
+  <meta
+    name="description"
+    content="Bảng giá phần mềm quản lý quán cà phê Coffee Manager."
+  />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+
+<body>
+
+  <!-- ================= SKIP LINK ================= -->
+
+  <a
+    href="#main"
+    class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+  >
+    Bỏ qua nội dung
+  </a>
+
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header
+    class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur
+           dark:border-line-invert dark:bg-surface-dark/85"
+  >
+
+    <nav
+      class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4"
+      aria-label="Điều hướng chính"
+    >
+
+      <!-- LOGO -->
+
+      <a
+        href="./index.html"
+        class="flex items-center gap-2.5"
+      >
+
+        <span
+          class="grid h-10 w-10 place-items-center rounded-lg
+                 bg-brand-600 font-display text-xl font-extrabold text-white"
+        >
+          C
+        </span>
+
+        <span class="font-display text-xl font-extrabold">
+          Coffee Manager
+        </span>
+
+      </a>
+
+
+      <!-- MENU DESKTOP -->
+
+      <ul
+        class="hidden items-center gap-8 text-sm font-medium lg:flex"
+      >
+
+        <li>
+          <a
+            href="./index.html#tinh-nang"
+            class="hover:text-brand-600"
+          >
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#cach-hoat-dong"
+            class="hover:text-brand-600"
+          >
+            Cách hoạt động
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./pricing.html"
+            class="font-semibold text-brand-600"
+            aria-current="page"
+          >
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./contact.html"
+            class="hover:text-brand-600"
+          >
+            Liên hệ
+          </a>
+        </li>
+
+      </ul>
+
+
+      <!-- ACTIONS -->
+
+      <div class="flex items-center gap-2">
+
+        <a
+          href="./contact.html"
+          class="btn btn-primary hidden lg:inline-flex"
+        >
+          Bắt đầu sử dụng
+        </a>
+
+
+        <!-- HAMBURGER -->
+
+        <button
+          type="button"
+          class="grid h-10 w-10 place-items-center rounded-pill
+                 border border-line lg:hidden
+                 dark:border-line-invert"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Mở menu"
+        >
+
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+
+        </button>
+
+      </div>
+
+    </nav>
+
+
+    <!-- MENU MOBILE -->
+
+    <div
+      id="nav-mobile"
+      class="hidden border-t border-line px-5 pb-6 pt-4
+             dark:border-line-invert lg:hidden"
+    >
+
+      <ul
+        class="flex flex-col gap-1 text-base font-medium"
+      >
+
+        <li>
+          <a
+            href="./index.html#tinh-nang"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#cach-hoat-dong"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Cách hoạt động
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./pricing.html"
+            class="block rounded-lg px-3 py-2.5
+                   bg-surface-alt text-brand-600"
+            aria-current="page"
+          >
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./contact.html"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Liên hệ
+          </a>
+        </li>
+
+      </ul>
+
+
+      <a
+        href="./contact.html"
+        class="btn btn-primary btn-lg mt-4 w-full"
+      >
+        Bắt đầu sử dụng
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================= MAIN ================= -->
+
+  <main id="main">
+
+
+    <!-- ================= BẢNG GIÁ ================= -->
+
+    <section
+      class="section"
+      aria-labelledby="pricing-title"
+    >
+
+      <div class="max-w-2xl">
+
+        <p class="eyebrow">
+          Bảng giá
+        </p>
+
+        <h1
+          id="pricing-title"
+          class="mt-4 text-4xl font-extrabold leading-tight
+                 sm:text-5xl"
+        >
+          Chọn gói phù hợp với quán cà phê của bạn
+        </h1>
+
+        <p class="mt-4 text-lg text-muted">
+          Dễ dàng quản lý đơn hàng, doanh thu và nguyên liệu
+          với chi phí phù hợp.
+        </p>
+
+      </div>
+
+
+      <!-- PRICING CARDS -->
+
+      <ul
+        class="mt-14 grid items-stretch gap-6
+               sm:grid-cols-2 lg:grid-cols-3"
+      >
+
+
+        <!-- GÓI CƠ BẢN -->
+
+        <li class="card flex h-full flex-col">
+
+          <h2 class="font-display text-xl font-bold">
+            Gói Cơ bản
+          </h2>
+
+          <p class="mt-2 text-muted">
+            Phù hợp với quán cà phê nhỏ.
+          </p>
+
+          <p class="mt-6 font-display text-4xl font-extrabold">
+            199.000 ₫
+
+            <span class="text-base font-medium text-muted">
+              /tháng
+            </span>
+          </p>
+
+          <ul
+            class="mt-6 flex flex-col gap-3
+                   border-t border-line pt-6
+                   dark:border-line-invert"
+          >
+            <li>2 tài khoản nhân viên</li>
+            <li>Quản lý đơn hàng</li>
+            <li>Theo dõi doanh thu</li>
+          </ul>
+
+          <a
+            href="./contact.html"
+            class="btn btn-ghost mt-auto w-full"
+          >
+            Chọn gói này
+          </a>
+
+        </li>
+
+
+        <!-- GÓI TIÊU CHUẨN -->
+
+        <li
+          class="card relative flex h-full flex-col
+                 ring-2 ring-brand-600"
+        >
+
+          <span
+            class="badge absolute -top-3 left-6
+                   bg-brand-600 text-white"
+          >
+            Được chọn nhiều nhất
+          </span>
+
+          <h2 class="font-display text-xl font-bold">
+            Gói Tiêu chuẩn
+          </h2>
+
+          <p class="mt-2 text-muted">
+            Phù hợp với quán có lượng khách ổn định.
+          </p>
+
+          <p class="mt-6 font-display text-4xl font-extrabold">
+            399.000 ₫
+
+            <span class="text-base font-medium text-muted">
+              /tháng
+            </span>
+          </p>
+
+          <ul
+            class="mt-6 flex flex-col gap-3
+                   border-t border-line pt-6
+                   dark:border-line-invert"
+          >
+            <li>5 tài khoản nhân viên</li>
+            <li>Quản lý đơn hàng</li>
+            <li>Quản lý doanh thu</li>
+            <li>Quản lý nguyên liệu</li>
+            <li>Báo cáo theo ngày và tháng</li>
+          </ul>
+
+          <a
+            href="./contact.html"
+            class="btn btn-primary mt-auto w-full"
+          >
+            Chọn gói này
+          </a>
+
+        </li>
+
+
+        <!-- GÓI CHUYÊN NGHIỆP -->
+
+        <li class="card flex h-full flex-col">
+
+          <h2 class="font-display text-xl font-bold">
+            Gói Chuyên nghiệp
+          </h2>
+
+          <p class="mt-2 text-muted">
+            Phù hợp với quán lớn hoặc nhiều chi nhánh.
+          </p>
+
+          <p class="mt-6 font-display text-4xl font-extrabold">
+            699.000 ₫
+
+            <span class="text-base font-medium text-muted">
+              /tháng
+            </span>
+          </p>
+
+          <ul
+            class="mt-6 flex flex-col gap-3
+                   border-t border-line pt-6
+                   dark:border-line-invert"
+          >
+            <li>Không giới hạn tài khoản</li>
+            <li>Quản lý đơn hàng</li>
+            <li>Quản lý doanh thu</li>
+            <li>Quản lý nguyên liệu</li>
+            <li>Báo cáo chi tiết</li>
+            <li>Quản lý nhiều chi nhánh</li>
+          </ul>
+
+          <a
+            href="./contact.html"
+            class="btn btn-ghost mt-auto w-full"
+          >
+            Liên hệ tư vấn
+          </a>
+
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- ================= BẢNG SO SÁNH ================= -->
+
+    <section
+      class="section"
+      aria-labelledby="compare-title"
+    >
+
+      <p class="eyebrow">
+        So sánh tính năng
+      </p>
+
+      <h2
+        id="compare-title"
+        class="mt-4 text-3xl font-extrabold sm:text-4xl"
+      >
+        Các tính năng trong từng gói
+      </h2>
+
+      <p class="mt-2 text-muted lg:hidden">
+        Vuốt ngang để xem hết bảng.
+      </p>
+
+
+      <!--
+        Trên mobile không ép 4 cột xuống màn hình nhỏ.
+        Bảng giữ chiều rộng tối thiểu 720px và cho phép
+        người dùng cuộn ngang để so sánh theo hàng.
+      -->
+
+      <div class="mt-8 overflow-x-auto">
+
+        <table
+          class="w-full min-w-[720px] border-collapse text-left"
+        >
+
+          <thead>
+
+            <tr class="border-b border-line dark:border-line-invert">
+
+              <th class="px-4 py-4 font-semibold">
+                Tính năng
+              </th>
+
+              <th class="px-4 py-4 font-semibold">
+                Cơ bản
+              </th>
+
+              <th class="px-4 py-4 font-semibold">
+                Tiêu chuẩn
+              </th>
+
+              <th class="px-4 py-4 font-semibold">
+                Chuyên nghiệp
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr class="border-b border-line dark:border-line-invert">
+
+              <th class="px-4 py-4 font-medium">
+                Quản lý đơn hàng
+              </th>
+
+              <td class="px-4 py-4">✓</td>
+              <td class="px-4 py-4">✓</td>
+              <td class="px-4 py-4">✓</td>
+
+            </tr>
+
+
+            <tr class="border-b border-line dark:border-line-invert">
+
+              <th class="px-4 py-4 font-medium">
+                Theo dõi doanh thu
+              </th>
+
+              <td class="px-4 py-4">✓</td>
+              <td class="px-4 py-4">✓</td>
+              <td class="px-4 py-4">✓</td>
+
+            </tr>
+
+
+            <tr class="border-b border-line dark:border-line-invert">
+
+              <th class="px-4 py-4 font-medium">
+                Quản lý nguyên liệu
+              </th>
+
+              <td class="px-4 py-4">—</td>
+              <td class="px-4 py-4">✓</td>
+              <td class="px-4 py-4">✓</td>
+
+            </tr>
+
+
+            <tr class="border-b border-line dark:border-line-invert">
+
+              <th class="px-4 py-4 font-medium">
+                Báo cáo chi tiết
+              </th>
+
+              <td class="px-4 py-4">—</td>
+              <td class="px-4 py-4">✓</td>
+              <td class="px-4 py-4">✓</td>
+
+            </tr>
+
+
+            <tr>
+
+              <th class="px-4 py-4 font-medium">
+                Quản lý nhiều chi nhánh
+              </th>
+
+              <td class="px-4 py-4">—</td>
+              <td class="px-4 py-4">—</td>
+              <td class="px-4 py-4">✓</td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= FAQ ================= -->
+
+    <section
+      class="section"
+      aria-labelledby="faq-title"
+    >
+
+      <div class="max-w-2xl">
+
+        <p class="eyebrow">
+          Câu hỏi thường gặp
+        </p>
+
+        <h2
+          id="faq-title"
+          class="mt-4 text-3xl font-extrabold sm:text-4xl"
+        >
+          Câu hỏi về thanh toán
+        </h2>
+
+      </div>
+
+
+      <div
+        class="mt-10 divide-y divide-line
+               dark:divide-line-invert"
+      >
+
+        <div class="py-6">
+
+          <h3 class="text-lg font-bold">
+            Tôi có thể thanh toán theo tháng không?
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Có. Bạn có thể thanh toán theo tháng cho gói đã lựa chọn.
+          </p>
+
+        </div>
+
+
+        <div class="py-6">
+
+          <h3 class="text-lg font-bold">
+            Tôi có thể nâng cấp gói sau này không?
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Có. Bạn có thể nâng cấp gói khi nhu cầu quản lý
+            của quán tăng lên.
+          </p>
+
+        </div>
+
+
+        <div class="py-6">
+
+          <h3 class="text-lg font-bold">
+            Tôi muốn được tư vấn thì làm thế nào?
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Bạn có thể gửi thông tin qua trang liên hệ
+            để được hỗ trợ.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer
+    class="border-t border-line bg-surface-alt
+           dark:border-line-invert dark:bg-surface-dark"
+  >
+
+    <div
+      class="mx-auto grid w-full max-w-6xl gap-10 px-5 py-20
+             sm:grid-cols-2 lg:grid-cols-4"
+    >
+
+      <!-- THƯƠNG HIỆU -->
+
+      <div>
+
+        <a
+          href="./index.html"
+          class="flex items-center gap-2.5"
+        >
+
+          <span
+            class="grid h-9 w-9 place-items-center rounded-lg
+                   bg-brand-600 font-display text-lg
+                   font-extrabold text-white"
+          >
+            C
+          </span>
+
+          <span class="font-display text-xl font-extrabold">
+            Coffee Manager
+          </span>
+
+        </a>
+
+        <p class="mt-4 max-w-xs text-sm text-muted">
+          Phần mềm quản lý quán cà phê, giúp chủ quán
+          quản lý đơn hàng, doanh thu và nguyên liệu hiệu quả.
+        </p>
+
+      </div>
+
+
+      <!-- SẢN PHẨM -->
+
+      <nav aria-labelledby="footer-product">
+
+        <h2
+          id="footer-product"
+          class="text-xs font-semibold uppercase
+                 tracking-widest text-muted"
+        >
+          Sản phẩm
+        </h2>
+
+        <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+
+          <li>
+            <a
+              href="./index.html#tinh-nang"
+              class="hover:text-brand-600"
+            >
+              Tính năng
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="./pricing.html"
+              class="hover:text-brand-600"
+            >
+              Bảng giá
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="./index.html#cach-hoat-dong"
+              class="hover:text-brand-600"
+            >
+              Cách hoạt động
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+      <!-- HỖ TRỢ -->
+
+      <nav aria-labelledby="footer-support">
+
+        <h2
+          id="footer-support"
+          class="text-xs font-semibold uppercase
+                 tracking-widest text-muted"
+        >
+          Hỗ trợ
+        </h2>
+
+        <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+
+          <li>
+            <a
+              href="./contact.html"
+              class="hover:text-brand-600"
+            >
+              Liên hệ
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="./index.html#cau-hoi"
+              class="hover:text-brand-600"
+            >
+              Câu hỏi thường gặp
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="mailto:hotro@coffeemanager.vn"
+              class="hover:text-brand-600"
+            >
+              hotro@coffeemanager.vn
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+      <!-- LIÊN HỆ -->
+
+      <div>
+
+        <h2
+          class="text-xs font-semibold uppercase
+                 tracking-widest text-muted"
+        >
+          Liên hệ
+        </h2>
+
+        <address
+          class="mt-4 text-sm not-italic text-muted"
+        >
+          TP. Hồ Chí Minh<br />
+          Việt Nam<br />
+          Hotline: 028 7300 1234
+        </address>
+
+      </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <p
+      class="mx-auto w-full max-w-6xl
+             border-t border-line px-5 py-6
+             text-sm text-muted
+             dark:border-line-invert"
+    >
+      © 2026 Coffee Manager. Bài thực hành môn Thiết kế Web.
+    </p>
+
+  </footer>
+
+</body>
+</html>
