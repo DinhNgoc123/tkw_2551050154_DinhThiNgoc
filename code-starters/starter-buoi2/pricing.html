@@ -21,12 +21,38 @@
     rel="stylesheet"
   />
 
+  <!-- DARK MODE: chạy trước khi trang được vẽ -->
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("theme");
+
+      const isDark = savedTheme
+        ? savedTheme === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      document.documentElement.classList.toggle("dark", isDark);
+    })();
+  </script>
+
   <link rel="stylesheet" href="./dist/output.css" />
 </head>
 
-<body>
+<body class="bg-surface text-ink">
 
-  <!-- ================= SKIP LINK ================= -->
+  <!-- =========================================================
+       NAV SENTINEL
+       ========================================================= -->
+
+  <div
+    id="nav-sentinel"
+    aria-hidden="true"
+    class="h-px w-full"
+  ></div>
+
+
+  <!-- =========================================================
+       SKIP LINK
+       ========================================================= -->
 
   <a
     href="#main"
@@ -36,11 +62,14 @@
   </a>
 
 
-  <!-- ================= NAVBAR ================= -->
+  <!-- =========================================================
+       HEADER / NAVBAR
+       ========================================================= -->
 
   <header
-    class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur
-           dark:border-line-invert dark:bg-surface-dark/85"
+    id="site-header"
+    class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur
+           dark:border-line-invert dark:bg-surface-dark/95"
   >
 
     <nav
@@ -53,11 +82,13 @@
       <a
         href="./index.html"
         class="flex items-center gap-2.5"
+        aria-label="Coffee Manager - Trang chủ"
       >
 
         <span
-          class="grid h-10 w-10 place-items-center rounded-lg
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-lg
                  bg-brand-600 font-display text-xl font-extrabold text-white"
+          aria-hidden="true"
         >
           C
         </span>
@@ -115,9 +146,76 @@
       </ul>
 
 
-      <!-- ACTIONS -->
+      <!-- ACTION -->
 
       <div class="flex items-center gap-2">
+
+        <!-- DARK MODE -->
+
+        <button
+          type="button"
+          id="nut-nen-toi"
+          role="switch"
+          aria-checked="false"
+          aria-label="Chuyển sang nền tối"
+          class="grid h-10 w-10 place-items-center rounded-pill
+                 border border-line transition-colors
+                 hover:bg-surface-alt
+                 focus-visible:outline-2
+                 focus-visible:outline-offset-2
+                 focus-visible:outline-brand-600
+                 dark:border-line-invert"
+        >
+
+          <!-- MOON -->
+
+          <svg
+            class="h-5 w-5 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+            />
+          </svg>
+
+          <!-- SUN -->
+
+          <svg
+            class="hidden h-5 w-5 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+            />
+
+            <path
+              d="M12 2v2
+                 M12 20v2
+                 M2 12h2
+                 M20 12h2
+                 M4.9 4.9l1.4 1.4
+                 M17.7 17.7l1.4 1.4
+                 M19.1 4.9l-1.4 1.4
+                 M6.3 17.7l-1.4 1.4"
+            />
+          </svg>
+
+        </button>
+
+
+        <!-- CTA -->
 
         <a
           href="./contact.html"
@@ -127,13 +225,20 @@
         </a>
 
 
-        <!-- HAMBURGER -->
+        <!-- MOBILE MENU -->
 
         <button
           type="button"
+          id="nut-menu"
           class="grid h-10 w-10 place-items-center rounded-pill
-                 border border-line lg:hidden
-                 dark:border-line-invert"
+                 border border-line
+                 transition-colors
+                 hover:bg-surface-alt
+                 focus-visible:outline-2
+                 focus-visible:outline-offset-2
+                 focus-visible:outline-brand-600
+                 dark:border-line-invert
+                 lg:hidden"
           aria-expanded="false"
           aria-controls="nav-mobile"
           aria-label="Mở menu"
@@ -148,9 +253,7 @@
             stroke-linecap="round"
             aria-hidden="true"
           >
-            <path d="M4 7h16" />
-            <path d="M4 12h16" />
-            <path d="M4 17h16" />
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
 
         </button>
@@ -160,7 +263,7 @@
     </nav>
 
 
-    <!-- MENU MOBILE -->
+    <!-- MOBILE NAV -->
 
     <div
       id="nav-mobile"
@@ -168,9 +271,7 @@
              dark:border-line-invert lg:hidden"
     >
 
-      <ul
-        class="flex flex-col gap-1 text-base font-medium"
-      >
+      <ul class="flex flex-col gap-1 text-base font-medium">
 
         <li>
           <a
@@ -225,19 +326,22 @@
   </header>
 
 
-  <!-- ================= MAIN ================= -->
+  <!-- =========================================================
+       MAIN
+       ========================================================= -->
 
   <main id="main">
 
-
-    <!-- ================= BẢNG GIÁ ================= -->
+    <!-- =======================================================
+         HERO
+         ======================================================= -->
 
     <section
       class="section"
       aria-labelledby="pricing-title"
     >
 
-      <div class="max-w-2xl">
+      <div class="max-w-2xl" data-reveal>
 
         <p class="eyebrow">
           Bảng giá
@@ -245,8 +349,7 @@
 
         <h1
           id="pricing-title"
-          class="mt-4 text-4xl font-extrabold leading-tight
-                 sm:text-5xl"
+          class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl"
         >
           Chọn gói phù hợp với quán cà phê của bạn
         </h1>
@@ -259,17 +362,61 @@
       </div>
 
 
-      <!-- PRICING CARDS -->
+      <!-- =====================================================
+           CÔNG TẮC THÁNG / NĂM
+           ===================================================== -->
 
-      <ul
-        class="mt-14 grid items-stretch gap-6
-               sm:grid-cols-2 lg:grid-cols-3"
+      <div
+        class="mt-10 flex items-center justify-center gap-4"
       >
 
+        <span class="font-medium">
+          Theo tháng
+        </span>
+
+        <button
+          type="button"
+          id="cong-tac-gia"
+          class="cong-tac relative h-7 w-12 rounded-full
+                 bg-line transition-colors
+                 focus-visible:outline-2
+                 focus-visible:outline-offset-2
+                 focus-visible:outline-brand-600"
+          role="switch"
+          aria-checked="false"
+          aria-label="Chuyển sang thanh toán theo năm"
+        >
+          <span
+            class="absolute left-1 top-1 h-5 w-5 rounded-full
+                   bg-white shadow transition-transform"
+            aria-hidden="true"
+          ></span>
+        </button>
+
+        <span class="font-medium">
+          Theo năm
+          <span class="ml-1 text-sm text-brand-600">
+            Tiết kiệm
+          </span>
+        </span>
+
+      </div>
+
+
+      <!-- =====================================================
+           PRICING CARDS
+           ===================================================== -->
+
+      <ul
+        class="mt-14 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
 
         <!-- GÓI CƠ BẢN -->
 
-        <li class="card flex h-full flex-col">
+        <li
+          class="card flex h-full flex-col"
+          data-reveal
+        >
 
           <h2 class="font-display text-xl font-bold">
             Gói Cơ bản
@@ -279,12 +426,20 @@
             Phù hợp với quán cà phê nhỏ.
           </p>
 
-          <p class="mt-6 font-display text-4xl font-extrabold">
+          <p
+            class="mt-6 font-display text-4xl font-extrabold"
+            data-price
+            data-monthly="199000"
+            data-yearly="1990000"
+          >
             199.000 ₫
+          </p>
 
-            <span class="text-base font-medium text-muted">
-              /tháng
-            </span>
+          <p
+            class="mt-1 text-base font-medium text-muted"
+            data-price-unit
+          >
+            /tháng
           </p>
 
           <ul
@@ -312,6 +467,7 @@
         <li
           class="card relative flex h-full flex-col
                  ring-2 ring-brand-600"
+          data-reveal
         >
 
           <span
@@ -329,12 +485,20 @@
             Phù hợp với quán có lượng khách ổn định.
           </p>
 
-          <p class="mt-6 font-display text-4xl font-extrabold">
+          <p
+            class="mt-6 font-display text-4xl font-extrabold"
+            data-price
+            data-monthly="399000"
+            data-yearly="3990000"
+          >
             399.000 ₫
+          </p>
 
-            <span class="text-base font-medium text-muted">
-              /tháng
-            </span>
+          <p
+            class="mt-1 text-base font-medium text-muted"
+            data-price-unit
+          >
+            /tháng
           </p>
 
           <ul
@@ -361,7 +525,10 @@
 
         <!-- GÓI CHUYÊN NGHIỆP -->
 
-        <li class="card flex h-full flex-col">
+        <li
+          class="card flex h-full flex-col"
+          data-reveal
+        >
 
           <h2 class="font-display text-xl font-bold">
             Gói Chuyên nghiệp
@@ -371,12 +538,20 @@
             Phù hợp với quán lớn hoặc nhiều chi nhánh.
           </p>
 
-          <p class="mt-6 font-display text-4xl font-extrabold">
+          <p
+            class="mt-6 font-display text-4xl font-extrabold"
+            data-price
+            data-monthly="699000"
+            data-yearly="6990000"
+          >
             699.000 ₫
+          </p>
 
-            <span class="text-base font-medium text-muted">
-              /tháng
-            </span>
+          <p
+            class="mt-1 text-base font-medium text-muted"
+            data-price-unit
+          >
+            /tháng
           </p>
 
           <ul
@@ -406,7 +581,9 @@
     </section>
 
 
-    <!-- ================= BẢNG SO SÁNH ================= -->
+    <!-- =======================================================
+         SO SÁNH
+         ======================================================= -->
 
     <section
       class="section"
@@ -429,12 +606,6 @@
       </p>
 
 
-      <!--
-        Trên mobile không ép 4 cột xuống màn hình nhỏ.
-        Bảng giữ chiều rộng tối thiểu 720px và cho phép
-        người dùng cuộn ngang để so sánh theo hàng.
-      -->
-
       <div class="mt-8 overflow-x-auto">
 
         <table
@@ -443,7 +614,9 @@
 
           <thead>
 
-            <tr class="border-b border-line dark:border-line-invert">
+            <tr
+              class="border-b border-line dark:border-line-invert"
+            >
 
               <th class="px-4 py-4 font-semibold">
                 Tính năng
@@ -541,7 +714,9 @@
     </section>
 
 
-    <!-- ================= FAQ ================= -->
+    <!-- =======================================================
+         FAQ
+         ======================================================= -->
 
     <section
       class="section"
@@ -565,8 +740,7 @@
 
 
       <div
-        class="mt-10 divide-y divide-line
-               dark:divide-line-invert"
+        class="mt-10 divide-y divide-line dark:divide-line-invert"
       >
 
         <div class="py-6">
@@ -616,7 +790,9 @@
   </main>
 
 
-  <!-- ================= FOOTER ================= -->
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
 
   <footer
     class="border-t border-line bg-surface-alt
@@ -628,19 +804,19 @@
              sm:grid-cols-2 lg:grid-cols-4"
     >
 
-      <!-- THƯƠNG HIỆU -->
-
       <div>
 
         <a
           href="./index.html"
           class="flex items-center gap-2.5"
+          aria-label="Coffee Manager - Trang chủ"
         >
 
           <span
             class="grid h-9 w-9 place-items-center rounded-lg
                    bg-brand-600 font-display text-lg
                    font-extrabold text-white"
+            aria-hidden="true"
           >
             C
           </span>
@@ -658,8 +834,6 @@
 
       </div>
 
-
-      <!-- SẢN PHẨM -->
 
       <nav aria-labelledby="footer-product">
 
@@ -705,8 +879,6 @@
       </nav>
 
 
-      <!-- HỖ TRỢ -->
-
       <nav aria-labelledby="footer-support">
 
         <h2
@@ -751,8 +923,6 @@
       </nav>
 
 
-      <!-- LIÊN HỆ -->
-
       <div>
 
         <h2
@@ -775,8 +945,6 @@
     </div>
 
 
-    <!-- COPYRIGHT -->
-
     <p
       class="mx-auto w-full max-w-6xl
              border-t border-line px-5 py-6
@@ -787,6 +955,16 @@
     </p>
 
   </footer>
+
+
+  <!-- =========================================================
+       MAIN JS — ĐIỂM KHỞI ĐỘNG DUY NHẤT
+       ========================================================= -->
+
+  <script
+    type="module"
+    src="./js/main.js"
+  ></script>
 
 </body>
 </html>
