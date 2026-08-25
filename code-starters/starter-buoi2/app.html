@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Quản lý dữ liệu | Coffee Manager</title>
+
+  <meta
+    name="description"
+    content="Quản lý dữ liệu Coffee Manager với tìm kiếm, lọc, sắp xếp và kiểm tra biểu mẫu."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================
+       SKIP LINK
+  ====================================================== -->
+
+  <a
+    href="#main"
+    class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+  >
+    Bỏ qua nội dung
+  </a>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+
+    <nav
+      class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4"
+      aria-label="Điều hướng chính"
+    >
+
+      <a
+        href="./index.html"
+        class="flex items-center gap-2.5"
+      >
+        <span
+          class="grid h-10 w-10 place-items-center rounded-lg bg-brand-600 font-display text-xl font-extrabold text-white"
+          aria-hidden="true"
+        >
+          C
+        </span>
+
+        <span class="font-display text-xl font-extrabold">
+          Coffee Manager
+        </span>
+      </a>
+
+
+      <!-- DESKTOP NAV -->
+
+      <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+
+        <li>
+          <a
+            href="./index.html#orders"
+            class="hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Đơn hàng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#features"
+            class="hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#revenue"
+            class="hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Doanh thu
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#inventory"
+            class="hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Nguyên liệu
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./app.html"
+            class="font-semibold text-brand-600"
+            aria-current="page"
+          >
+            Quản lý
+          </a>
+        </li>
+
+      </ul>
+
+
+      <!-- MOBILE -->
+
+      <div class="flex items-center gap-2">
+
+        <a
+          href="./index.html"
+          class="btn btn-primary hidden lg:inline-flex"
+        >
+          Trang chủ
+        </a>
+
+        <button
+          id="mobile-menu-button"
+          type="button"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Mở menu"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+      </div>
+
+    </nav>
+
+
+    <!-- MOBILE NAV -->
+
+    <div
+      id="nav-mobile"
+      class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden"
+    >
+
+      <ul class="flex flex-col gap-1 text-base font-medium">
+
+        <li>
+          <a
+            href="./index.html#orders"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Đơn hàng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#features"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#revenue"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Doanh thu
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#inventory"
+            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+          >
+            Nguyên liệu
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./app.html"
+            class="block rounded-lg bg-surface-alt px-3 py-2.5 text-brand-600"
+            aria-current="page"
+          >
+            Quản lý dữ liệu
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main id="main">
+
+    <!-- PAGE INTRO -->
+
+    <section
+      class="section pb-10"
+      aria-labelledby="page-title"
+    >
+
+      <div class="max-w-3xl">
+
+        <p class="eyebrow">
+          Coffee Manager
+        </p>
+
+        <h1
+          id="page-title"
+          class="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl"
+        >
+          Quản lý dữ liệu
+          <br />
+          đơn hàng.
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-lg text-muted">
+          Dữ liệu được tải từ JSON, sau đó có thể tìm kiếm,
+          lọc, sắp xếp, thêm và xóa trực tiếp trong ứng dụng.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- DATA APPLICATION -->
+
+    <section
+      class="mx-auto w-full max-w-6xl px-5 pb-20 lg:pb-28"
+      aria-labelledby="data-title"
+    >
+
+      <h2 id="data-title" class="sr-only">
+        Quản lý danh sách dữ liệu
+      </h2>
+
+
+      <!-- =================================================
+           SUMMARY
+      ================================================== -->
+
+      <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+        <article class="card">
+
+          <p class="text-sm text-muted">
+            Tổng bản ghi
+          </p>
+
+          <p
+            id="total-orders"
+            class="mt-2 font-display text-3xl font-bold"
+          >
+            0
+          </p>
+
+        </article>
+
+
+        <article class="card">
+
+          <p class="text-sm text-muted">
+            Đã chốt
+          </p>
+
+          <p
+            id="completed-orders"
+            class="mt-2 font-display text-3xl font-bold text-accent-500"
+          >
+            0
+          </p>
+
+        </article>
+
+
+        <article class="card">
+
+          <p class="text-sm text-muted">
+            Đang xử lý
+          </p>
+
+          <p
+            id="processing-orders"
+            class="mt-2 font-display text-3xl font-bold"
+          >
+            0
+          </p>
+
+        </article>
+
+
+        <article class="card">
+
+          <p class="text-sm text-muted">
+            Tổng giá trị
+          </p>
+
+          <p
+            id="total-revenue"
+            class="mt-2 font-display text-3xl font-bold text-brand-600"
+          >
+            0 ₫
+          </p>
+
+        </article>
+
+      </div>
+
+
+      <!-- =================================================
+           TOOLBAR
+      ================================================== -->
+
+      <div class="card mb-6">
+
+        <div class="flex flex-col gap-5">
+
+          <div>
+
+            <h3 class="font-display text-xl font-bold">
+              Danh sách dữ liệu
+            </h3>
+
+            <p class="mt-1 text-sm text-muted">
+              Tìm kiếm, lọc và sắp xếp dữ liệu.
+            </p>
+
+          </div>
+
+
+          <div class="grid gap-4 lg:grid-cols-4">
+
+            <!-- SEARCH -->
+
+            <div class="lg:col-span-2">
+
+              <label
+                for="search-input"
+                class="field-label"
+              >
+                Tìm kiếm
+              </label>
+
+              <input
+                id="search-input"
+                name="search"
+                type="search"
+                class="field-input mt-2"
+                placeholder="Nhập mã hoặc tên người giao dịch..."
+                autocomplete="off"
+                aria-describedby="search-help"
+              />
+
+              <p
+                id="search-help"
+                class="mt-1 text-xs text-muted"
+              >
+                Tìm theo mã bản ghi hoặc tên người giao dịch.
+              </p>
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div>
+
+              <label
+                for="category-filter"
+                class="field-label"
+              >
+                Loại
+              </label>
+
+              <select
+                id="category-filter"
+                name="category-filter"
+                class="field-input mt-2"
+              >
+                <option value="all">
+                  Tất cả loại
+                </option>
+              </select>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div>
+
+              <label
+                for="status-filter"
+                class="field-label"
+              >
+                Trạng thái
+              </label>
+
+              <select
+                id="status-filter"
+                name="status-filter"
+                class="field-input mt-2"
+              >
+                <option value="all">
+                  Tất cả trạng thái
+                </option>
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <!-- SORT + ACTION -->
+
+          <div
+            class="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-end sm:justify-between"
+          >
+
+            <div class="w-full sm:max-w-xs">
+
+              <label
+                for="sort-select"
+                class="field-label"
+              >
+                Sắp xếp
+              </label>
+
+              <select
+                id="sort-select"
+                name="sort"
+                class="field-input mt-2"
+              >
+
+                <option value="date-desc">
+                  Ngày mới nhất
+                </option>
+
+                <option value="date-asc">
+                  Ngày cũ nhất
+                </option>
+
+                <option value="amount-desc">
+                  Giá trị cao nhất
+                </option>
+
+                <option value="amount-asc">
+                  Giá trị thấp nhất
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="flex flex-wrap gap-3">
+
+              <button
+                id="reset-data-button"
+                type="button"
+                class="btn btn-ghost"
+              >
+                ↻ Khôi phục dữ liệu mẫu
+              </button>
+
+              <button
+                id="add-order-button"
+                type="button"
+                class="btn btn-primary"
+              >
+                + Thêm bản ghi
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           GLOBAL STATUS
+      ================================================== -->
+
+      <div
+        id="app-status"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+
+      <!-- =================================================
+           LOADING
+      ================================================== -->
+
+      <div
+        id="loading-state"
+        class="space-y-4"
+        aria-live="polite"
+        aria-busy="true"
+      >
+
+        <div class="skeleton h-16 w-full"></div>
+        <div class="skeleton h-16 w-full"></div>
+        <div class="skeleton h-16 w-full"></div>
+        <div class="skeleton h-16 w-full"></div>
+
+        <p class="sr-only">
+          Đang tải dữ liệu...
+        </p>
+
+      </div>
+
+
+      <!-- =================================================
+           ERROR
+      ================================================== -->
+
+      <div
+        id="error-state"
+        class="card hidden border-red-700"
+        role="alert"
+      >
+
+        <div
+          class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+
+          <div>
+
+            <h3 class="font-display font-bold">
+              Không thể tải dữ liệu
+            </h3>
+
+            <p
+              id="error-message"
+              class="mt-1 text-sm text-muted"
+            >
+              Đã xảy ra lỗi khi tải dữ liệu.
+            </p>
+
+          </div>
+
+          <button
+            id="retry-button"
+            type="button"
+            class="btn btn-primary"
+          >
+            Thử lại
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           EMPTY
+      ================================================== -->
+
+      <div
+        id="empty-state"
+        class="card hidden py-12 text-center"
+        aria-live="polite"
+      >
+
+        <div class="mx-auto max-w-md">
+
+          <div
+            class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-surface-alt text-2xl"
+            aria-hidden="true"
+          >
+            ☕
+          </div>
+
+          <h3 class="mt-4 font-display text-xl font-bold">
+            Không có dữ liệu phù hợp
+          </h3>
+
+          <p class="mt-2 text-sm text-muted">
+            Hãy thử thay đổi từ khóa hoặc bộ lọc.
+          </p>
+
+          <button
+            id="empty-add-button"
+            type="button"
+            class="btn btn-primary mt-5"
+          >
+            + Thêm bản ghi
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           DATA TABLE
+      ================================================== -->
+
+      <div
+        id="data-state"
+        class="card hidden overflow-hidden p-0"
+      >
+
+        <div class="overflow-x-auto">
+
+          <table class="w-full min-w-[950px] text-left">
+
+            <caption class="sr-only">
+              Danh sách dữ liệu đơn hàng
+            </caption>
+
+            <thead class="border-b border-line bg-surface-alt">
+
+              <tr>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Mã
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Người giao dịch
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Loại
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Trạng thái
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Khối lượng
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Thành tiền
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Ngày
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-sm font-semibold"
+                >
+                  Thao tác
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="orders-body"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================================
+           ADD RECORD FORM
+      ================================================== -->
+
+      <div
+        id="order-form-wrapper"
+        class="card mt-6 hidden"
+      >
+
+        <div class="mb-6">
+
+          <p class="eyebrow">
+            Dữ liệu mới
+          </p>
+
+          <h3 class="mt-2 font-display text-2xl font-bold">
+            Thêm bản ghi
+          </h3>
+
+          <p class="mt-2 text-sm text-muted">
+            Các trường có dấu * là bắt buộc.
+          </p>
+
+        </div>
+
+
+        <form
+          id="order-form"
+          novalidate
+          class="grid gap-5 md:grid-cols-2"
+        >
+
+          <!-- ID -->
+
+          <div>
+
+            <label
+              for="order-id"
+              class="field-label"
+            >
+              Mã bản ghi *
+            </label>
+
+            <input
+              id="order-id"
+              name="id"
+              type="text"
+              class="field-input mt-2"
+              required
+              minlength="3"
+              pattern="PC-[0-9]{4}-[0-9]{3}"
+              placeholder="PC-2608-001"
+              aria-describedby="order-id-error"
+            />
+
+            <p
+              id="order-id-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- TRADER -->
+
+          <div>
+
+            <label
+              for="order-trader"
+              class="field-label"
+            >
+              Người giao dịch *
+            </label>
+
+            <input
+              id="order-trader"
+              name="trader"
+              type="text"
+              class="field-input mt-2"
+              required
+              minlength="2"
+              placeholder="Ví dụ: Chú Bảy Rạch Giá"
+              aria-describedby="order-trader-error"
+            />
+
+            <p
+              id="order-trader-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- CATEGORY -->
+
+          <div>
+
+            <label
+              for="order-category"
+              class="field-label"
+            >
+              Loại *
+            </label>
+
+            <input
+              id="order-category"
+              name="category"
+              type="text"
+              class="field-input mt-2"
+              required
+              minlength="1"
+              placeholder="Ví dụ: Xoài"
+              aria-describedby="order-category-error"
+            />
+
+            <p
+              id="order-category-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- STATUS -->
+
+          <div>
+
+            <label
+              for="order-status"
+              class="field-label"
+            >
+              Trạng thái *
+            </label>
+
+            <select
+              id="order-status"
+              name="status"
+              class="field-input mt-2"
+              required
+              aria-describedby="order-status-error"
+            >
+
+              <option value="">
+                Chọn trạng thái
+              </option>
+
+              <option value="da-chot">
+                Đã chốt
+              </option>
+
+              <option value="dang-xu-ly">
+                Đang xử lý
+              </option>
+
+              <option value="da-huy">
+                Đã hủy
+              </option>
+
+            </select>
+
+            <p
+              id="order-status-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- WEIGHT -->
+
+          <div>
+
+            <label
+              for="order-weight"
+              class="field-label"
+            >
+              Khối lượng *
+            </label>
+
+            <input
+              id="order-weight"
+              name="weight"
+              type="number"
+              class="field-input mt-2"
+              required
+              min="1"
+              step="1"
+              placeholder="1178"
+              aria-describedby="order-weight-error"
+            />
+
+            <p
+              id="order-weight-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- AMOUNT -->
+
+          <div>
+
+            <label
+              for="order-amount"
+              class="field-label"
+            >
+              Thành tiền *
+            </label>
+
+            <input
+              id="order-amount"
+              name="amount"
+              type="number"
+              class="field-input mt-2"
+              required
+              min="0"
+              step="1"
+              placeholder="37696000"
+              aria-describedby="order-amount-error"
+            />
+
+            <p
+              id="order-amount-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- DATE -->
+
+          <div>
+
+            <label
+              for="order-date"
+              class="field-label"
+            >
+              Ngày *
+            </label>
+
+            <input
+              id="order-date"
+              name="date"
+              type="date"
+              class="field-input mt-2"
+              required
+              aria-describedby="order-date-error"
+            />
+
+            <p
+              id="order-date-error"
+              class="field-error"
+              aria-live="polite"
+            ></p>
+
+          </div>
+
+
+          <!-- FORM SUMMARY -->
+
+          <div
+            id="form-summary"
+            class="hidden rounded-lg border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-700 md:col-span-2"
+            role="alert"
+            tabindex="-1"
+          >
+            Vui lòng kiểm tra lại các trường thông tin.
+          </div>
+
+
+          <!-- BUTTONS -->
+
+          <div
+            class="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:justify-end md:col-span-2"
+          >
+
+            <button
+              id="cancel-order-button"
+              type="button"
+              class="btn btn-ghost"
+            >
+              Hủy
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              Lưu bản ghi
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="border-t border-line">
+
+    <div class="mx-auto max-w-7xl px-5 py-8">
+
+      <div
+        class="flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+      >
+
+        <p>
+          © 2026 Coffee Manager
+        </p>
+
+        <a
+          href="./index.html"
+          class="font-medium hover:text-brand-600"
+        >
+          Về trang chủ
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script
+    type="module"
+    src="./js/app.js"
+  ></script>
+
+</body>
+</html>
