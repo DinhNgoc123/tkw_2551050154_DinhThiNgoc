@@ -2,95 +2,300 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Phần Mềm Quản Lý Quán Cà Phê</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="theme-color"
+    content="#7c3f20"
+  />
 
   <meta
     name="description"
-    content="Phần mềm quản lý quán cà phê dành cho chủ quán, giúp quản lý đơn hàng, doanh thu và nguyên liệu nhanh chóng, chính xác."
+    content="Coffee Manager giúp chủ quán quản lý đơn hàng, doanh thu và nguyên liệu nhanh chóng, chính xác."
   />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta
+    name="robots"
+    content="index, follow"
+  />
+
+  <meta
+    property="og:type"
+    content="website"
+  />
+
+  <meta
+    property="og:title"
+    content="Coffee Manager - Phần mềm quản lý quán cà phê"
+  />
+
+  <meta
+    property="og:description"
+    content="Quản lý đơn hàng, doanh thu và nguyên liệu quán cà phê nhanh chóng, chính xác."
+  />
+
+  <meta
+    property="og:locale"
+    content="vi_VN"
+  />
+
+  <title>
+    Coffee Manager - Phần mềm quản lý quán cà phê
+  </title>
+
+  <link
+    rel="icon"
+    href="./favicon.svg"
+    type="image/svg+xml"
+  />
+
+  <!-- =========================================================
+       GOOGLE FONTS
+       ========================================================= -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
 
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./dist/output.css" />
+
+  <!-- =========================================================
+       DARK MODE
+       Chạy trước CSS để hạn chế hiện tượng nháy giao diện.
+       ========================================================= -->
+
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("theme");
+
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+
+        const dark =
+          savedTheme === "dark" ||
+          (!savedTheme && prefersDark);
+
+        document.documentElement.classList.toggle("dark", dark);
+      } catch (error) {
+        console.warn("Không thể đọc theme:", error);
+      }
+    })();
+  </script>
+
+
+  <!-- =========================================================
+       CSS
+       ========================================================= -->
+
+  <link
+    rel="stylesheet"
+    href="./dist/output.css"
+  />
 </head>
 
-<body>
+
+<body
+  class="bg-surface text-ink dark:bg-surface-dark dark:text-white"
+>
+
+  <!-- =========================================================
+       SKIP LINK
+       ========================================================= -->
 
   <a
     href="#main"
-    class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-3 focus:text-white"
   >
     Bỏ qua nội dung
   </a>
 
-  <!-- ================= NAVBAR ================= -->
 
-  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+
+  <header
+    id="site-header"
+    class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur dark:border-line-invert dark:bg-surface-dark/95"
+  >
 
     <nav
       class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4"
       aria-label="Điều hướng chính"
     >
 
-      <a href="./index.html" class="flex items-center gap-2.5">
+      <!-- LOGO -->
+
+      <a
+        href="./index.html"
+        class="flex items-center gap-2.5"
+        aria-label="Coffee Manager - Trang chủ"
+      >
 
         <span
-          class="grid h-10 w-10 place-items-center rounded-lg bg-brand-600 font-display text-xl font-extrabold text-white"
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-600 font-display text-xl font-extrabold text-white"
+          aria-hidden="true"
         >
           C
         </span>
 
-        <span class="font-display text-xl font-extrabold">
+        <span
+          class="font-display text-lg font-extrabold sm:text-xl"
+        >
           Coffee Manager
         </span>
 
       </a>
 
-      <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+
+      <!-- =====================================================
+           DESKTOP NAVIGATION
+           ===================================================== -->
+
+      <ul
+        class="hidden items-center gap-6 text-sm font-medium lg:flex lg:gap-8"
+      >
 
         <li>
-          <a href="#orders" class="hover:text-brand-600">
-            Đơn hàng
-          </a>
-        </li>
-
-        <li>
-          <a href="#features" class="hover:text-brand-600">
+          <a
+            href="#tinh-nang"
+            class="transition-colors hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+          >
             Tính năng
           </a>
         </li>
 
         <li>
-          <a href="#revenue" class="hover:text-brand-600">
-            Doanh thu
+          <a
+            href="#cach-hoat-dong"
+            class="transition-colors hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+          >
+            Cách hoạt động
           </a>
         </li>
 
         <li>
-          <a href="#inventory" class="hover:text-brand-600">
-            Nguyên liệu
+          <a
+            href="./pricing.html"
+            class="transition-colors hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+          >
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./contact.html"
+            class="transition-colors hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+          >
+            Liên hệ
           </a>
         </li>
 
       </ul>
 
+
+      <!-- =====================================================
+           HEADER ACTIONS
+           ===================================================== -->
+
       <div class="flex items-center gap-2">
 
-        <a href="#cta" class="btn btn-primary hidden lg:inline-flex">
-          Bắt đầu sử dụng
-        </a>
+        <!-- DARK MODE -->
 
         <button
           type="button"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
+          id="nut-nen-toi"
+          role="switch"
+          aria-checked="false"
+          aria-label="Chuyển sang nền tối"
+          class="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:border-line-invert dark:hover:bg-surface-dark"
+        >
+
+          <!-- MOON -->
+
+          <svg
+            class="h-5 w-5 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+            />
+          </svg>
+
+
+          <!-- SUN -->
+
+          <svg
+            class="hidden h-5 w-5 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+            />
+
+            <path
+              d="M12 2v2
+                 M12 20v2
+                 M2 12h2
+                 M20 12h2
+                 M4.9 4.9l1.4 1.4
+                 M17.7 17.7l1.4 1.4
+                 M19.1 4.9l-1.4 1.4
+                 M6.3 17.7l-1.4 1.4"
+            />
+
+          </svg>
+
+        </button>
+
+
+        <!-- DESKTOP CTA -->
+
+        <a
+          href="./contact.html"
+          class="btn btn-primary hidden lg:inline-flex"
+        >
+          Bắt đầu sử dụng
+        </a>
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+          type="button"
+          id="nut-menu"
+          class="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:border-line-invert dark:hover:bg-surface-dark lg:hidden"
           aria-expanded="false"
           aria-controls="nav-mobile"
           aria-label="Mở menu"
@@ -103,8 +308,11 @@
             stroke="currentColor"
             stroke-width="2"
             stroke-linecap="round"
+            aria-hidden="true"
           >
-            <path d="M4 7h16M4 12h16M4 17h16"/>
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
           </svg>
 
         </button>
@@ -113,26 +321,25 @@
 
     </nav>
 
+
+    <!-- =======================================================
+         MOBILE NAVIGATION
+         ======================================================= -->
+
     <div
       id="nav-mobile"
-      class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden"
+      class="hidden border-t border-line bg-surface px-5 pb-6 pt-4 dark:border-line-invert dark:bg-surface-dark lg:hidden"
     >
 
-      <ul class="flex flex-col gap-1 text-base font-medium">
+      <ul
+        class="flex flex-col gap-1 text-base font-medium"
+        aria-label="Menu di động"
+      >
 
         <li>
           <a
-            href="#orders"
-            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
-          >
-            Đơn hàng
-          </a>
-        </li>
-
-        <li>
-          <a
-            href="#features"
-            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+            href="#tinh-nang"
+            class="block rounded-lg px-3 py-3 hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-brand-600"
           >
             Tính năng
           </a>
@@ -140,25 +347,38 @@
 
         <li>
           <a
-            href="#revenue"
-            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+            href="#cach-hoat-dong"
+            class="block rounded-lg px-3 py-3 hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-brand-600"
           >
-            Doanh thu
+            Cách hoạt động
           </a>
         </li>
 
         <li>
           <a
-            href="#inventory"
-            class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+            href="./pricing.html"
+            class="block rounded-lg px-3 py-3 hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-brand-600"
           >
-            Nguyên liệu
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./contact.html"
+            class="block rounded-lg px-3 py-3 hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-brand-600"
+          >
+            Liên hệ
           </a>
         </li>
 
       </ul>
 
-      <a href="#cta" class="btn btn-primary btn-lg mt-4 w-full">
+
+      <a
+        href="./contact.html"
+        class="btn btn-primary btn-lg mt-4 w-full"
+      >
         Bắt đầu sử dụng
       </a>
 
@@ -167,16 +387,35 @@
   </header>
 
 
-  <!-- ================= HERO ================= -->
+  <!-- =========================================================
+       NAV SENTINEL
+       Dùng cho navbar khi cuộn và nút lên đầu trang.
+       ========================================================= -->
+
+  <div
+    id="nav-sentinel"
+    aria-hidden="true"
+  ></div>
+
+
+  <!-- =========================================================
+       MAIN
+       ========================================================= -->
 
   <main id="main">
 
+    <!-- =======================================================
+         HERO
+         ======================================================= -->
+
     <section
-      class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16"
+      class="section grid items-center gap-12 lg:grid-cols-2 lg:gap-16"
       aria-labelledby="hero-title"
     >
 
-      <div>
+      <!-- HERO CONTENT -->
+
+      <div data-reveal>
 
         <p class="eyebrow">
           Coffee Manager
@@ -187,48 +426,67 @@
           class="mt-4 text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl"
         >
           Quản lý quán cà phê
-          <br>
+          <br class="hidden sm:block" />
           nhanh chóng, chính xác.
         </h1>
 
-        <p class="mt-6 max-w-lg text-lg text-muted">
-
+        <p
+          class="mt-6 max-w-xl text-base text-muted sm:text-lg"
+        >
           Phần mềm quản lý quán cà phê dành cho chủ quán,
           giúp quản lý đơn hàng, theo dõi doanh thu và kiểm soát
           nguyên liệu một cách nhanh chóng, chính xác và hiệu quả.
-
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-3">
 
-          <a href="#orders" class="btn btn-primary btn-lg">
+        <!-- CTA -->
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+
+          <a
+            href="./app.html"
+            class="btn btn-primary btn-lg w-full sm:w-auto"
+          >
             Bắt đầu quản lý
           </a>
 
-          <a href="#features" class="btn btn-ghost btn-lg">
+          <a
+            href="#tinh-nang"
+            class="btn btn-ghost btn-lg w-full sm:w-auto"
+          >
             Khám phá tính năng
           </a>
 
         </div>
 
-        <p class="mt-5 text-sm text-muted">
 
-          ✔ Quản lý đơn hàng
-          &nbsp;&nbsp;•&nbsp;&nbsp;
-          ✔ Theo dõi doanh thu
-          &nbsp;&nbsp;•&nbsp;&nbsp;
-          ✔ Kiểm soát nguyên liệu
+        <!-- BENEFITS -->
 
-        </p>
+        <ul
+          class="mt-5 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-5"
+          aria-label="Các lợi ích chính"
+        >
+
+          <li>✓ Quản lý đơn hàng</li>
+          <li>✓ Theo dõi doanh thu</li>
+          <li>✓ Kiểm soát nguyên liệu</li>
+
+        </ul>
 
       </div>
 
 
-      <!-- ================= HERO CARD ================= -->
+      <!-- =====================================================
+           DASHBOARD MOCKUP
+           ===================================================== -->
 
-      <div class="card max-w-md mx-auto shadow-xl">
+      <div
+        class="card mx-auto w-full max-w-md"
+        data-reveal
+        aria-label="Bảng tổng quan Coffee Manager"
+      >
 
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-4">
 
           <div>
 
@@ -242,90 +500,94 @@
 
           </div>
 
-          <span class="badge">
-            Đang hoạt động
+          <span
+            class="badge w-fit bg-brand-50 text-brand-700 dark:bg-surface-dark"
+          >
+            ● Đang hoạt động
           </span>
 
         </div>
 
 
+        <!-- PROGRESS -->
+
         <div class="mt-8 space-y-6">
 
-          <!-- Đơn hàng -->
+          <!-- ORDERS -->
 
           <div>
 
-            <div class="flex justify-between mb-2">
-
-              <span>
-                Đơn hàng
-              </span>
-
-              <span>
-                85%
-              </span>
-
+            <div class="mb-2 flex justify-between gap-4">
+              <span>Đơn hàng</span>
+              <span class="font-semibold">85%</span>
             </div>
 
-            <div class="h-2 rounded-full bg-line">
+            <div
+              role="progressbar"
+              aria-label="Mức độ xử lý đơn hàng"
+              aria-valuenow="85"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              class="h-2 rounded-full bg-line"
+            >
 
               <div
-                class="h-2 w-[85%] rounded-full bg-brand-500">
-              </div>
+                class="h-2 w-[85%] rounded-full bg-brand-500"
+              ></div>
 
             </div>
 
           </div>
 
 
-          <!-- Doanh thu -->
+          <!-- REVENUE -->
 
           <div>
 
-            <div class="flex justify-between mb-2">
-
-              <span>
-                Doanh thu
-              </span>
-
-              <span>
-                72%
-              </span>
-
+            <div class="mb-2 flex justify-between gap-4">
+              <span>Doanh thu</span>
+              <span class="font-semibold">72%</span>
             </div>
 
-            <div class="h-2 rounded-full bg-line">
+            <div
+              role="progressbar"
+              aria-label="Mức độ doanh thu"
+              aria-valuenow="72"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              class="h-2 rounded-full bg-line"
+            >
 
               <div
-                class="h-2 w-[72%] rounded-full bg-brand-500">
-              </div>
+                class="h-2 w-[72%] rounded-full bg-brand-500"
+              ></div>
 
             </div>
 
           </div>
 
 
-          <!-- Nguyên liệu -->
+          <!-- INGREDIENTS -->
 
           <div>
 
-            <div class="flex justify-between mb-2">
-
-              <span>
-                Nguyên liệu
-              </span>
-
-              <span>
-                60%
-              </span>
-
+            <div class="mb-2 flex justify-between gap-4">
+              <span>Nguyên liệu</span>
+              <span class="font-semibold">60%</span>
             </div>
 
-            <div class="h-2 rounded-full bg-line">
+            <div
+              role="progressbar"
+              aria-label="Mức độ quản lý nguyên liệu"
+              aria-valuenow="60"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              class="h-2 rounded-full bg-line"
+            >
 
               <div
-                class="h-2 w-[60%] rounded-full bg-brand-500">
-              </div>
+                class="h-2 w-[60%] rounded-full bg-brand-500"
+              ></div>
 
             </div>
 
@@ -334,19 +596,19 @@
         </div>
 
 
-        <!-- Giá trị cốt lõi -->
+        <!-- CORE VALUE -->
 
-        <div class="mt-8 rounded-xl bg-brand-50 p-4">
+        <div
+          class="mt-8 rounded-xl border border-line bg-brand-50 p-4 dark:border-line-invert dark:bg-surface-dark"
+        >
 
           <p class="text-sm text-muted">
             Giá trị cốt lõi
           </p>
 
           <p class="mt-2 font-semibold">
-
             Quản lý đơn hàng, doanh thu và nguyên liệu
             nhanh chóng, chính xác.
-
           </p>
 
         </div>
@@ -355,452 +617,1144 @@
 
     </section>
 
-  </main>
 
-</body>
-</html>
-    <!-- ############################################################
-         TỪ ĐÂY TRỞ XUỐNG LÀ PHẦN VIỆC CỦA BUỔI 2.
+    <!-- =======================================================
+         CUSTOMER TYPES
+         ======================================================= -->
 
-         Khung semantic đã dựng sẵn ở buổi 1 tiết 3: mỗi section có
-         heading riêng nối bằng aria-labelledby, danh sách dùng <ul><li>,
-         cảm nhận dùng <figure>/<blockquote>/<cite>, số liệu dùng <dl>.
-
-         Việc của bạn ở buổi 2 là THÊM CLASS BỐ CỤC vào khung này.
-         Không xóa thẻ, không đổi thứ bậc heading.
-         ############################################################ -->
-
-
-    <!-- === BUỔI 2 · Tiết 2 — DẢI KHÁCH HÀNG =====================
-         Gợi ý: bọc ngoài một khối nền nhạt (bg-surface-alt) có
-         border-y. <ul> dùng flex flex-wrap, căn giữa,
-         gap-x lớn hơn gap-y.
-         ========================================================= -->
-    <section class="border-y border-line bg-surface-alt" aria-labelledby="doitac-title">
-<div class="mx-auto max-w-6xl px-5 py-12">
-<h2 id="doitac-title" class="text-center text-sm font-medium text-muted">Được tin dùng bởi các chủ quán cà phê trên toàn quốc</h2>
-<ul class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 font-display text-lg font-bold text-muted">
-<li>Quán cà phê Mộc</li>
-<li>Coffee House</li>
-<li>Café 24h</li>
-<li>Urban Coffee</li>
-<li>Daily Coffee</li>
-<li>Green Café</li>
-<li>Morning Coffee</li>
-</ul>
-</div>
-</section>
-
-
-
-    <!-- === BUỔI 2 · Tiết 2 — TÍNH NĂNG =========================
-         Gợi ý: <ul> dùng grid gap-6 sm:grid-cols-2 lg:grid-cols-3
-         Mỗi <li> dùng class "card".
-         Icon bọc trong <span> vuông: grid h-11 w-11 place-items-center
-         rounded-lg bg-brand-50 text-brand-600
-         ========================================================= -->
-    <section id="tinh-nang" class="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28" aria-labelledby="tinh-nang-title">
-
-  <div class="max-w-2xl">
-
-    <p class="font-display text-xs font-semibold uppercase text-brand-600">
-      Tính năng
-    </p>
-
-    <h2 id="tinh-nang-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
-      Công cụ giúp chủ quán quản lý quán cà phê hiệu quả
-    </h2>
-
-    <p class="mt-4 text-muted">
-     Quản lý đơn hàng, theo dõi doanh thu và kiểm soát nguyên liệu nhanh chóng, chính xác trong một hệ thống.
-    </p>
-
-  </div>
-
-
-  <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-
-    <li class="card">
-
-      <!-- TODO: thêm icon SVG, nhớ aria-hidden="true" vì icon chỉ trang trí -->
-
-     <span
-    class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600"
-  >
-    <svg
-      class="h-6 w-6"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
+    <section
+      class="border-y border-line bg-surface-alt dark:border-line-invert dark:bg-surface-dark"
+      aria-labelledby="customer-title"
     >
-      <path d="M3 6h18"/>
-      <path d="M3 12h18"/>
-      <path d="M3 18h18"/>
-    </svg>
-  </span>
 
-  <h3 class="feature-name">
-    Quản lý đơn hàng
-  </h3>
+      <div class="mx-auto max-w-6xl px-5 py-12">
 
-      <p class="mt-2 text-muted">
-        Theo dõi và quản lý đơn hàng nhanh chóng, hạn chế sai sót và giúp nhân viên xử lý đơn hiệu quả.
-      </p>
+        <h2
+          id="customer-title"
+          class="text-center text-sm font-medium text-muted"
+        >
+          Phù hợp với nhiều mô hình quán cà phê
+        </h2>
 
-    </li>
+        <ul
+          class="mt-8 grid grid-cols-2 items-center gap-5 text-center font-display text-base font-bold text-muted sm:flex sm:flex-wrap sm:justify-center sm:gap-x-12 sm:gap-y-6 sm:text-lg"
+        >
 
+          <li>Quán cà phê Mộc</li>
+          <li>Coffee House</li>
+          <li>Café 24h</li>
+          <li>Urban Coffee</li>
+          <li>Daily Coffee</li>
+          <li>Green Café</li>
+          <li>Morning Coffee</li>
 
-    <li class="card">
+        </ul>
 
-      <!-- TODO: thêm icon SVG, nhớ aria-hidden="true" vì icon chỉ trang trí -->
-  <span
-    class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600"
-  >
-    <svg
-      class="h-6 w-6"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 1v22"/>
-      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H7"/>
-    </svg>
-  </span>
-
-  <h3 class="feature-name">
-    Theo dõi doanh thu
-  </h3>
-
-      <p class="mt-2 text-muted">
-        Theo dõi doanh thu theo ngày, tuần và tháng để chủ quán dễ dàng nắm được tình hình kinh doanh.
-      </p>
-
-    </li>
-
-
-
-    <li class="card">
-
-      <!-- TODO: thêm icon SVG, nhớ aria-hidden="true" vì icon chỉ trang trí -->
- <span
-    class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600"
-  >
-    <svg
-      class="h-6 w-6"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12h18V8Z"/>
-      <path d="M3 10h18"/>
-      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-    </svg>
-  </span>
-
-  <h3 class="feature-name">
-    Quản lý nguyên liệu
-  </h3>
-
-  <p class="mt-2 text-muted">
-    Kiểm soát số lượng nguyên liệu, theo dõi tồn kho và hạn chế tình trạng thiếu hoặc dư nguyên liệu.
-  </p>
-
-</li>
-
-  </ul>
-
-</section>
-
-
-
-    <!-- === BÀI TẬP VỀ NHÀ BUỔI 2 — CÁCH HOẠT ĐỘNG ==============
-         Section này KHÔNG có trong file Figma. Đây chính là phần
-         "thêm một section tự nghĩ" của bài tập về nhà buổi 2.
-
-         Nội dung mẫu đã có sẵn để bạn tham khảo cách viết. Bạn có
-         thể giữ, sửa, hoặc thay bằng ý tưởng khác của mình.
-
-         Lưu ý: dùng <ol> vì đây THẬT SỰ là chuỗi có thứ tự.
-         Đánh số cho ba mục không liên quan nhau chỉ là trang trí
-         và sẽ bị trừ điểm.
-         ========================================================= -->
-    <section id="cach-hoat-dong" class="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28" aria-labelledby="cach-title">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Cách hoạt động</p>
-        <h2 id="cach-title">Quản lý quán cà phê chỉ với ba bước:</h2>
       </div>
 
-      <ol class="mt-14 grid gap-6 sm:grid-cols-3">
-        <li class="rounded-card border border-line bg-surface p-6">
-          <h3>Tạo đơn hàng</h3>
-          <p class="mt-2 text-muted">Chọn món khách gọi, nhập số lượng và xác nhận đơn hàng. Thông tin đơn được lưu lại nhanh chóng và chính xác.</p>
+    </section>
+
+
+    <!-- =======================================================
+         FEATURES
+         ======================================================= -->
+
+    <section
+      id="tinh-nang"
+      class="section"
+      aria-labelledby="feature-title"
+    >
+
+      <div
+        class="max-w-2xl"
+        data-reveal
+      >
+
+        <p class="eyebrow">
+          Tính năng
+        </p>
+
+        <h2
+          id="feature-title"
+          class="mt-4 text-3xl font-extrabold sm:text-4xl"
+        >
+          Công cụ giúp chủ quán quản lý hiệu quả
+        </h2>
+
+        <p class="mt-4 text-muted">
+          Tất cả những công việc quan trọng được tập trung
+          trong một hệ thống đơn giản và dễ sử dụng.
+        </p>
+
+      </div>
+
+
+      <ul
+        class="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3"
+      >
+
+        <!-- FEATURE 1 -->
+
+        <li
+          class="card"
+          data-reveal
+        >
+
+          <span
+            class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-surface-dark"
+            aria-hidden="true"
+          >
+
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+
+              <path d="M3 6h18" />
+              <path d="M3 12h18" />
+              <path d="M3 18h18" />
+
+            </svg>
+
+          </span>
+
+          <h3 class="mt-5 text-xl font-bold">
+            Quản lý đơn hàng
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Theo dõi và quản lý đơn hàng nhanh chóng,
+            hạn chế sai sót và giúp nhân viên xử lý đơn hiệu quả.
+          </p>
+
         </li>
-        <li class="rounded-card border border-line bg-surface p-6">
-          <h3>Theo dõi thanh toán</h3>
-          <p class="mt-2 text-muted">Xác nhận thanh toán và hệ thống tự động cập nhật doanh thu của quán theo từng đơn hàng.</p>
+
+
+        <!-- FEATURE 2 -->
+
+        <li
+          class="card"
+          data-reveal
+        >
+
+          <span
+            class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-surface-dark"
+            aria-hidden="true"
+          >
+
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+
+              <path d="M12 1v22" />
+
+              <path
+                d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H7"
+              />
+
+            </svg>
+
+          </span>
+
+          <h3 class="mt-5 text-xl font-bold">
+            Theo dõi doanh thu
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Theo dõi doanh thu theo ngày, tuần và tháng
+            để chủ quán dễ dàng nắm được tình hình kinh doanh.
+          </p>
+
         </li>
-        <li class="rounded-card border border-line bg-surface p-6">
-          <h3>Kiểm tra nguyên liệu</h3>
-          <p class="mt-2 text-muted">Theo dõi số lượng nguyên liệu còn lại trong kho để chủ quán biết khi nào cần nhập thêm nguyên liệu.</p>
+
+
+        <!-- FEATURE 3 -->
+
+        <li
+          class="card"
+          data-reveal
+        >
+
+          <span
+            class="grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-surface-dark"
+            aria-hidden="true"
+          >
+
+            <svg
+              class="h-6 w-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+
+              <path
+                d="M21 8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12h18V8Z"
+              />
+
+              <path d="M3 10h18" />
+
+              <path
+                d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+              />
+
+            </svg>
+
+          </span>
+
+          <h3 class="mt-5 text-xl font-bold">
+            Quản lý nguyên liệu
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Kiểm soát số lượng nguyên liệu, theo dõi tồn kho
+            và hạn chế tình trạng thiếu hoặc dư nguyên liệu.
+          </p>
+
         </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- =======================================================
+         HOW IT WORKS
+         ======================================================= -->
+
+    <section
+      id="cach-hoat-dong"
+      class="section"
+      aria-labelledby="how-title"
+    >
+
+      <div
+        class="max-w-2xl"
+        data-reveal
+      >
+
+        <p class="eyebrow">
+          Cách hoạt động
+        </p>
+
+        <h2
+          id="how-title"
+          class="mt-4 text-3xl font-extrabold sm:text-4xl"
+        >
+          Quản lý quán cà phê chỉ với ba bước
+        </h2>
+
+        <p class="mt-4 text-muted">
+          Quy trình đơn giản giúp nhân viên dễ học,
+          chủ quán dễ kiểm soát.
+        </p>
+
+      </div>
+
+
+      <ol
+        class="mt-12 grid gap-6 sm:grid-cols-3 lg:mt-14"
+      >
+
+        <!-- STEP 1 -->
+
+        <li
+          class="card"
+          data-reveal
+        >
+
+          <span
+            class="badge bg-brand-50 text-brand-700 dark:bg-surface-dark"
+            aria-label="Bước 1"
+          >
+            01
+          </span>
+
+          <h3 class="mt-5 text-xl font-bold">
+            Tạo đơn hàng
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Chọn món khách gọi, nhập số lượng
+            và xác nhận đơn hàng.
+          </p>
+
+        </li>
+
+
+        <!-- STEP 2 -->
+
+        <li
+          class="card"
+          data-reveal
+        >
+
+          <span
+            class="badge bg-brand-50 text-brand-700 dark:bg-surface-dark"
+            aria-label="Bước 2"
+          >
+            02
+          </span>
+
+          <h3 class="mt-5 text-xl font-bold">
+            Theo dõi thanh toán
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Xác nhận thanh toán và cập nhật doanh thu
+            theo từng đơn hàng.
+          </p>
+
+        </li>
+
+
+        <!-- STEP 3 -->
+
+        <li
+          class="card"
+          data-reveal
+        >
+
+          <span
+            class="badge bg-brand-50 text-brand-700 dark:bg-surface-dark"
+            aria-label="Bước 3"
+          >
+            03
+          </span>
+
+          <h3 class="mt-5 text-xl font-bold">
+            Kiểm tra nguyên liệu
+          </h3>
+
+          <p class="mt-2 text-muted">
+            Theo dõi lượng nguyên liệu còn lại
+            để biết khi nào cần nhập thêm.
+          </p>
+
+        </li>
+
       </ol>
+
     </section>
 
 
-    <!-- === BUỔI 2 · Tiết 3 — SỐ LIỆU ===========================
-         Gợi ý: <dl> dùng grid sm:grid-cols-3, kẻ vạch bằng
-         sm:divide-x sm:divide-line.
-         Mẹo: <dt> phải đứng TRƯỚC <dd> cho đúng ngữ nghĩa, nhưng
-         nhìn thì con số phải nằm trên → dùng order-2 cho <dt>.
-         ========================================================= -->
-    <section aria-labelledby="solieu-title">
-      <h2 id="solieu-title" class="sr-only">Số liệu quản lý</h2>
-      <dl>
-        <div>
-          <dt>Đơn hàng được quản lý</dt>
-          <dd>340</dd>
-        </div>
-        <div>
-          <dt>Doanh thu được theo dõi</dt>
-          <dd>24/7</dd>
-        </div>
-        <div>
-          <dt>Thời gian sử lý đơn</dt>
-          <dd>1 phút</dd>
-        </div>
-      </dl>
-    </section>
+    <!-- =======================================================
+         STATISTICS
+         ======================================================= -->
+
+    <section
+      class="border-y border-line bg-surface-alt dark:border-line-invert dark:bg-surface-dark"
+      aria-labelledby="stats-title"
+    >
+
+      <div class="mx-auto max-w-6xl px-5 py-14">
+
+        <h2
+          id="stats-title"
+          class="sr-only"
+        >
+          Số liệu quản lý
+        </h2>
+
+        <dl
+          class="grid sm:grid-cols-3 sm:divide-x sm:divide-line"
+        >
+
+          <div
+            class="flex flex-col items-center px-5 py-4"
+            data-reveal
+          >
+
+            <dd
+              class="text-4xl font-extrabold text-brand-600"
+            >
+              340
+            </dd>
+
+            <dt
+              class="mt-2 text-center text-sm text-muted"
+            >
+              Đơn hàng được quản lý
+            </dt>
+
+          </div>
 
 
-    <!-- === BUỔI 2 · Tiết 3 — CẢM NHẬN ==========================
-         Gợi ý: đặt ba <figure> trong một grid, mỗi cái dùng "card".
-         Buổi 4 sẽ biến khối này thành slider chạy được, nên GIỮ
-         NGUYÊN cấu trúc <ul> → <li> → <figure>.
-         ========================================================= -->
-    <section aria-labelledby="camnhan-title">
-      <h2 id="camnhan-title">Người dùng nói gì</h2>
+          <div
+            class="flex flex-col items-center px-5 py-4"
+            data-reveal
+          >
 
-      <ul>
-        <li>
-          <figure>
-            <blockquote>
-              Trước đây tối nào tôi cũng ngồi cộng sổ tới 9 giờ. Giờ chốt xong là xong,
-              số liệu khớp luôn với con dâu ghi ở nhà.
-            </blockquote>
-            <figcaption>
-              <span>Cô Nguyễn Thị Tám</span>
-              <cite>Vựa Ba Càng, Vĩnh Long</cite>
-            </figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <blockquote>
-              Cái tôi cần là không cãi nhau về tiền. Thương lái có phiếu trong Zalo,
-              tôi có phiếu trong máy, hết chuyện.
-            </blockquote>
-            <figcaption>
-              <span>Anh Lê Hoàng</span>
-              <cite>HTX Tân Phú, Đồng Tháp</cite>
-            </figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <blockquote>
-              Nhân viên mới vô làm nửa buổi là dùng được. Tôi sợ nhất phần mềm phải đi học,
-              cái này không phải học.
-            </blockquote>
-            <figcaption>
-              <span>Chú Trần Sáu</span>
-              <cite>Kho lạnh Sáu Nghĩa, Tiền Giang</cite>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
-    </section>
+            <dd
+              class="text-4xl font-extrabold text-brand-600"
+            >
+              24/7
+            </dd>
+
+            <dt
+              class="mt-2 text-center text-sm text-muted"
+            >
+              Theo dõi hoạt động
+            </dt>
+
+          </div>
 
 
-    <!-- === BUỔI 2 · Tiết 4 — BẢNG GIÁ ==========================
-         ĐÂY LÀ PHẦN KHÓ NHẤT CỦA BUỔI 2.
+          <div
+            class="flex flex-col items-center px-5 py-4"
+            data-reveal
+          >
 
-         Công thức bốn phần để ba thẻ cao bằng nhau:
-           1. <ul>  →  grid items-stretch gap-6 lg:grid-cols-3
-           2. <li>  →  card flex h-full flex-col
-           3. nút   →  mt-auto        (đẩy xuống đáy thẻ)
-           4. thẻ nổi bật → relative ring-2 ring-brand-600,
-              badge dùng absolute -top-3 left-6
+            <dd
+              class="text-4xl font-extrabold text-brand-600"
+            >
+              1 phút
+            </dd>
 
-         Buổi 4 sẽ thêm công tắc Tháng/Năm cho khối này, khi đó giá
-         sẽ chuyển vào thuộc tính data-monthly / data-yearly.
-         Bây giờ cứ để giá dạng chữ.
-         ========================================================= -->
-    <section id="bang-gia" aria-labelledby="gia-title">
-      <div>
-        <p class="eyebrow">Bảng giá</p>
-        <h2 id="gia-title">Trả theo quy mô vựa</h2>
-        <p>Đổi gói bất cứ lúc nào. Mùa vắng hạ gói, mùa rộ nâng gói.</p>
+            <dt
+              class="mt-2 text-center text-sm text-muted"
+            >
+              Thời gian xử lý đơn
+            </dt>
+
+          </div>
+
+        </dl>
+
       </div>
 
-      <ul>
-        <li>
-          <h3>Vựa nhỏ</h3>
-          <p>Một bàn cân, dưới 30 phiếu mỗi ngày.</p>
-          <p>390.000 ₫<span>/tháng</span></p>
-          <ul>
-            <li>2 tài khoản</li>
-            <li>Phiếu cân không giới hạn</li>
-            <li>Sổ lô hàng theo ngày</li>
-          </ul>
-          <a href="#cta">Chọn gói này</a>
-        </li>
-
-        <li>
-          <!-- Thẻ nổi bật: cần badge "Được chọn nhiều nhất" -->
-          <h3>Vựa vừa</h3>
-          <p>Nhiều bàn cân, có công nợ thương lái.</p>
-          <p>890.000 ₫<span>/tháng</span></p>
-          <ul>
-            <li>8 tài khoản</li>
-            <li>Mọi thứ của gói Vựa nhỏ</li>
-            <li>Sổ công nợ thương lái</li>
-            <li>Gửi phiếu qua Zalo</li>
-          </ul>
-          <a href="#cta">Chọn gói này</a>
-        </li>
-
-        <li>
-          <h3>Chuỗi kho</h3>
-          <p>Nhiều điểm cân, cần báo cáo gộp.</p>
-          <p>1.990.000 ₫<span>/tháng</span></p>
-          <ul>
-            <li>Không giới hạn tài khoản</li>
-            <li>Mọi thứ của gói Vựa vừa</li>
-            <li>Báo cáo gộp nhiều kho</li>
-          </ul>
-          <a href="#cta">Liên hệ tư vấn</a>
-        </li>
-      </ul>
     </section>
 
 
-    <!-- === BUỔI 2 · Tiết 5 — CÂU HỎI THƯỜNG GẶP ================
-         Gợi ý: lưới hai cột không đều  →  lg:grid-cols-[1fr_1.4fr]
-         Cột trái là tiêu đề, cột phải là danh sách câu hỏi,
-         ngăn nhau bằng divide-y divide-line.
+    <!-- =======================================================
+         TESTIMONIALS
+         ======================================================= -->
 
-         Buổi 4 sẽ biến khối này thành accordion đóng/mở được, khi
-         đó mỗi <h3> sẽ bọc một <button>. Giờ giữ nguyên cấu trúc.
-         ========================================================= -->
-    <section id="cau-hoi" aria-labelledby="faq-title">
-      <div>
-        <p class="eyebrow">Câu hỏi thường gặp</p>
-        <h2 id="faq-title">Điều chủ vựa hay hỏi trước khi dùng</h2>
-        <p>Chưa thấy câu của mình? Gửi câu hỏi, chúng tôi trả lời trong ngày làm việc.</p>
+    <section
+      id="testimonials"
+      class="section"
+      aria-labelledby="testimonial-title"
+    >
+
+      <div
+        class="max-w-2xl"
+        data-reveal
+      >
+
+        <p class="eyebrow">
+          Khách hàng
+        </p>
+
+        <h2
+          id="testimonial-title"
+          class="mt-4 text-3xl font-extrabold sm:text-4xl"
+        >
+          Chủ quán nói gì về Coffee Manager
+        </h2>
+
       </div>
 
-      <div>
-        <div>
-          <h3>Mất mạng ở vựa thì có ghi phiếu được không?</h3>
-          <p>Được. Phiếu lưu tạm trên máy và tự đẩy lên khi có mạng lại. Thanh trạng thái báo còn bao nhiêu phiếu chưa đồng bộ.</p>
+
+      <div
+        id="testimonial-slider"
+        class="mt-12 overflow-hidden"
+        tabindex="0"
+        aria-label="Cảm nhận khách hàng"
+      >
+
+        <div
+          data-slider-track
+          class="flex transition-transform duration-300 ease-out"
+        >
+
+          <!-- SLIDE 1 -->
+
+          <article
+            data-slide
+            class="w-full shrink-0"
+            aria-label="Cảm nhận 1 trên 3"
+          >
+
+            <figure class="card mx-auto max-w-3xl">
+
+              <blockquote>
+                “Trước đây tối nào tôi cũng phải ngồi cộng doanh thu
+                và kiểm tra từng đơn hàng. Giờ chỉ cần chốt ca là
+                phần mềm tổng hợp ngay.”
+              </blockquote>
+
+              <figcaption class="mt-6">
+
+                <span class="font-semibold">
+                  Nguyễn Thị Lan
+                </span>
+
+                <cite
+                  class="mt-1 block text-sm text-muted not-italic"
+                >
+                  Chủ quán cà phê
+                </cite>
+
+              </figcaption>
+
+            </figure>
+
+          </article>
+
+
+          <!-- SLIDE 2 -->
+
+          <article
+            data-slide
+            class="w-full shrink-0"
+            aria-label="Cảm nhận 2 trên 3"
+            aria-hidden="true"
+            inert
+          >
+
+            <figure class="card mx-auto max-w-3xl">
+
+              <blockquote>
+                “Tôi thích nhất là quản lý nguyên liệu.
+                Mỗi ngày tôi đều biết còn bao nhiêu nguyên liệu
+                để nhập thêm kịp thời.”
+              </blockquote>
+
+              <figcaption class="mt-6">
+
+                <span class="font-semibold">
+                  Trần Minh Hoàng
+                </span>
+
+                <cite
+                  class="mt-1 block text-sm text-muted not-italic"
+                >
+                  Chủ quán cà phê
+                </cite>
+
+              </figcaption>
+
+            </figure>
+
+          </article>
+
+
+          <!-- SLIDE 3 -->
+
+          <article
+            data-slide
+            class="w-full shrink-0"
+            aria-label="Cảm nhận 3 trên 3"
+            aria-hidden="true"
+            inert
+          >
+
+            <figure class="card mx-auto max-w-3xl">
+
+              <blockquote>
+                “Nhân viên mới chỉ cần hướng dẫn một lúc là có thể
+                tạo đơn và thanh toán. Quán đông khách cũng dễ
+                kiểm soát hơn rất nhiều.”
+              </blockquote>
+
+              <figcaption class="mt-6">
+
+                <span class="font-semibold">
+                  Lê Thảo
+                </span>
+
+                <cite
+                  class="mt-1 block text-sm text-muted not-italic"
+                >
+                  Quản lý quán cà phê
+                </cite>
+
+              </figcaption>
+
+            </figure>
+
+          </article>
+
         </div>
-        <div>
-          <h3>Người lớn tuổi dùng có được không?</h3>
-          <p>Màn hình ghi phiếu chỉ có bốn ô nhập và một nút. Chữ cỡ lớn, không có menu chìm. Phần lớn chủ vựa dùng thành thạo sau một buổi.</p>
+
+
+        <!-- SLIDER CONTROLS -->
+
+        <div
+          class="mt-6 flex items-center justify-center gap-3"
+        >
+
+          <button
+            type="button"
+            data-slider-prev
+            class="grid h-10 w-10 place-items-center rounded-full border border-line hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            aria-label="Xem cảm nhận trước"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+
+
+          <div
+            data-slider-dots
+            class="flex items-center gap-2"
+            role="tablist"
+            aria-label="Chọn cảm nhận"
+          ></div>
+
+
+          <button
+            type="button"
+            data-slider-next
+            class="grid h-10 w-10 place-items-center rounded-full border border-line hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            aria-label="Xem cảm nhận tiếp theo"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+
         </div>
-        <div>
-          <h3>Dữ liệu cũ trong sổ tay có nhập vào được không?</h3>
-          <p>Có. Gửi ảnh chụp sổ hoặc file Excel, đội hỗ trợ nhập giúp phần công nợ đang dở của từng thương lái, miễn phí trong tháng đầu.</p>
-        </div>
-        <div>
-          <h3>Nếu ngừng dùng thì dữ liệu đi đâu?</h3>
-          <p>Tải toàn bộ phiếu cân và công nợ về file Excel bất cứ lúc nào, kể cả sau khi ngừng gói. Dữ liệu là của vựa.</p>
-        </div>
-        <div>
-          <h3>Có kết nối được với cân điện tử không?</h3>
-          <p>Với cân có cổng RS-232 thì có, cần thêm bộ chuyển đổi. Đội kỹ thuật khảo sát trước khi lắp, không tính phí.</p>
-        </div>
+
       </div>
+
     </section>
 
 
-    <!-- === BUỔI 2 · Tiết 5 — CTA ===============================
-         Gợi ý: một khối nền đậm (bg-brand-900) bo góc rounded-card,
-         chữ trắng, căn giữa, hai nút.
-         Nút phụ trên nền đậm KHÔNG dùng btn-ghost được, vì viền và
-         chữ của nó là màu dành cho nền sáng. Tự viết class riêng.
-         ========================================================= -->
-    <section id="cta" aria-labelledby="cta-title">
-      <div>
-        <h2 id="cta-title">Mùa rộ năm nay đừng ghi sổ tay nữa</h2>
-        <p>Cài đặt mất 10 phút. Dùng thử 30 ngày, không cần thẻ ngân hàng.</p>
-        <div>
-          <a href="#">Bắt đầu dùng thử</a>
-          <a href="tel:+842873001234">Gọi 028 7300 1234</a>
-        </div>
+    <!-- =======================================================
+         FAQ
+         ======================================================= -->
+
+    <section
+      id="cau-hoi"
+      class="section"
+      aria-labelledby="faq-title"
+    >
+
+      <div
+        class="max-w-2xl"
+        data-reveal
+      >
+
+        <p class="eyebrow">
+          Câu hỏi thường gặp
+        </p>
+
+        <h2
+          id="faq-title"
+          class="mt-4 text-3xl font-extrabold sm:text-4xl"
+        >
+          Điều chủ quán hay hỏi trước khi dùng
+        </h2>
+
+        <p class="mt-4 text-muted">
+          Những câu hỏi thường gặp về việc sử dụng
+          Coffee Manager.
+        </p>
+
       </div>
+
+
+      <!-- FAQ LIST -->
+
+      <div
+        class="mt-10 space-y-4"
+      >
+
+        <!-- FAQ 1 -->
+
+        <div
+          class="card"
+          data-reveal
+        >
+
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            aria-controls="faq-panel-1"
+            class="flex w-full items-center justify-between gap-4 text-left text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+
+            <span>
+              Mất mạng ở quán thì có ghi đơn được không?
+            </span>
+
+            <span
+              data-faq-icon
+              aria-hidden="true"
+              class="shrink-0 text-2xl"
+            >
+              +
+            </span>
+
+          </button>
+
+
+          <div
+            id="faq-panel-1"
+            hidden
+            class="mt-3 text-muted"
+          >
+            Phiếu có thể được lưu tạm trên thiết bị
+            và đồng bộ lại khi kết nối mạng ổn định.
+          </div>
+
+        </div>
+
+
+        <!-- FAQ 2 -->
+
+        <div
+          class="card"
+          data-reveal
+        >
+
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            aria-controls="faq-panel-2"
+            class="flex w-full items-center justify-between gap-4 text-left text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+
+            <span>
+              Người lớn tuổi dùng có được không?
+            </span>
+
+            <span
+              data-faq-icon
+              aria-hidden="true"
+              class="shrink-0 text-2xl"
+            >
+              +
+            </span>
+
+          </button>
+
+
+          <div
+            id="faq-panel-2"
+            hidden
+            class="mt-3 text-muted"
+          >
+            Giao diện được thiết kế đơn giản, chữ rõ ràng
+            và các thao tác chính dễ tìm.
+          </div>
+
+        </div>
+
+
+        <!-- FAQ 3 -->
+
+        <div
+          class="card"
+          data-reveal
+        >
+
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            aria-controls="faq-panel-3"
+            class="flex w-full items-center justify-between gap-4 text-left text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+
+            <span>
+              Dữ liệu cũ có nhập vào được không?
+            </span>
+
+            <span
+              data-faq-icon
+              aria-hidden="true"
+              class="shrink-0 text-2xl"
+            >
+              +
+            </span>
+
+          </button>
+
+
+          <div
+            id="faq-panel-3"
+            hidden
+            class="mt-3 text-muted"
+          >
+            Có. Dữ liệu có thể được chuẩn bị và nhập từ
+            file Excel theo định dạng phù hợp.
+          </div>
+
+        </div>
+
+
+        <!-- FAQ 4 -->
+
+        <div
+          class="card"
+          data-reveal
+        >
+
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            aria-controls="faq-panel-4"
+            class="flex w-full items-center justify-between gap-4 text-left text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+
+            <span>
+              Nếu ngừng dùng thì dữ liệu đi đâu?
+            </span>
+
+            <span
+              data-faq-icon
+              aria-hidden="true"
+              class="shrink-0 text-2xl"
+            >
+              +
+            </span>
+
+          </button>
+
+
+          <div
+            id="faq-panel-4"
+            hidden
+            class="mt-3 text-muted"
+          >
+            Bạn có thể xuất và lưu dữ liệu của mình
+            để phục vụ việc quản lý về sau.
+          </div>
+
+        </div>
+
+
+        <!-- FAQ 5 -->
+
+        <div
+          class="card"
+          data-reveal
+        >
+
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            aria-controls="faq-panel-5"
+            class="flex w-full items-center justify-between gap-4 text-left text-lg font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+
+            <span>
+              Có thể quản lý nhiều chi nhánh không?
+            </span>
+
+            <span
+              data-faq-icon
+              aria-hidden="true"
+              class="shrink-0 text-2xl"
+            >
+              +
+            </span>
+
+          </button>
+
+
+          <div
+            id="faq-panel-5"
+            hidden
+            class="mt-3 text-muted"
+          >
+            Có. Gói phù hợp có thể hỗ trợ quản lý
+            nhiều chi nhánh trong cùng hệ thống.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CTA
+         ======================================================= -->
+
+    <section
+      id="cta"
+      class="section"
+      aria-labelledby="cta-title"
+    >
+
+      <div
+        class="rounded-card bg-brand-900 px-6 py-12 text-center text-white lg:px-12"
+        data-reveal
+      >
+
+        <p
+          class="text-sm font-semibold uppercase tracking-[0.18em] text-brand-100"
+        >
+          Coffee Manager
+        </p>
+
+        <h2
+          id="cta-title"
+          class="mt-3 text-3xl font-extrabold sm:text-4xl"
+        >
+          Quản lý quán cà phê dễ dàng hơn ngay hôm nay
+        </h2>
+
+        <p
+          class="mx-auto mt-4 max-w-2xl text-white/80"
+        >
+          Tập trung đơn hàng, doanh thu và nguyên liệu
+          trong một hệ thống đơn giản.
+        </p>
+
+
+        <div
+          class="mt-8 flex flex-col justify-center gap-3 sm:flex-row"
+        >
+
+          <a
+            href="./contact.html"
+            class="btn btn-primary bg-white text-brand-900 hover:bg-brand-50"
+          >
+            Bắt đầu dùng thử
+          </a>
+
+          <a
+            href="tel:+842873001234"
+            class="btn btn-ghost border-white text-white hover:bg-white/10"
+          >
+            Gọi 028 7300 1234
+          </a>
+
+        </div>
+
+      </div>
+
     </section>
 
   </main>
 
 
-  <!-- === BUỔI 2 · Tiết 5 — FOOTER ==============================
-       Gợi ý: grid sm:grid-cols-2 lg:grid-cols-4, nền bg-surface-alt,
-       hàng bản quyền ngăn bằng border-t.
-       Mỗi nhóm liên kết bọc trong một thẻ nav riêng có aria-labelledby.
-       ========================================================== -->
-  <footer>
-    <div>
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
+  <footer
+    class="border-t border-line dark:border-line-invert"
+  >
+
+    <div
+      class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4"
+    >
+
+      <!-- BRAND -->
+
       <div>
-        <a href="./index.html">
-          <span>V</span>
-          <span>Vựa</span>
+
+        <a
+          href="./index.html"
+          class="flex items-center gap-2.5"
+          aria-label="Coffee Manager - Trang chủ"
+        >
+
+          <span
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-600 font-display text-xl font-extrabold text-white"
+            aria-hidden="true"
+          >
+            C
+          </span>
+
+          <span
+            class="font-display text-xl font-extrabold"
+          >
+            Coffee Manager
+          </span>
+
         </a>
-        <p>Phần mềm quản lý vựa nông sản cho chủ vựa ở Đồng bằng sông Cửu Long.</p>
+
+
+        <p class="mt-4 text-muted">
+          Phần mềm quản lý quán cà phê dành cho chủ quán,
+          giúp quản lý đơn hàng, doanh thu và nguyên liệu.
+        </p>
+
       </div>
 
-      <nav aria-labelledby="footer-sp">
-        <h2 id="footer-sp">Sản phẩm</h2>
-        <ul>
-          <li><a href="#tinh-nang">Tính năng</a></li>
-          <li><a href="#bang-gia">Bảng giá</a></li>
-          <li><a href="#cach-hoat-dong">Cách hoạt động</a></li>
+
+      <!-- PRODUCT -->
+
+      <nav aria-labelledby="footer-product">
+
+        <h2
+          id="footer-product"
+          class="font-bold"
+        >
+          Sản phẩm
+        </h2>
+
+        <ul class="mt-4 space-y-2">
+
+          <li>
+            <a
+              href="#tinh-nang"
+              class="hover:text-brand-600"
+            >
+              Tính năng
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="./pricing.html"
+              class="hover:text-brand-600"
+            >
+              Bảng giá
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="#cach-hoat-dong"
+              class="hover:text-brand-600"
+            >
+              Cách hoạt động
+            </a>
+          </li>
+
         </ul>
+
       </nav>
 
-      <nav aria-labelledby="footer-ht">
-        <h2 id="footer-ht">Hỗ trợ</h2>
-        <ul>
-          <li><a href="#cau-hoi">Câu hỏi thường gặp</a></li>
-          <li><a href="tel:+842873001234">028 7300 1234</a></li>
-          <li><a href="mailto:hotro@vua.vn">hotro@vua.vn</a></li>
+
+      <!-- SUPPORT -->
+
+      <nav aria-labelledby="footer-support">
+
+        <h2
+          id="footer-support"
+          class="font-bold"
+        >
+          Hỗ trợ
+        </h2>
+
+        <ul class="mt-4 space-y-2">
+
+          <li>
+            <a
+              href="#cau-hoi"
+              class="hover:text-brand-600"
+            >
+              Câu hỏi thường gặp
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="./contact.html"
+              class="hover:text-brand-600"
+            >
+              Liên hệ
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="tel:+842873001234"
+              class="hover:text-brand-600"
+            >
+              028 7300 1234
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="mailto:hotro@coffeemanager.vn"
+              class="break-words hover:text-brand-600"
+            >
+              hotro@coffeemanager.vn
+            </a>
+          </li>
+
         </ul>
+
       </nav>
+
+
+      <!-- ADDRESS -->
 
       <div>
-        <h2>Địa chỉ</h2>
-        <address>
+
+        <h2 class="font-bold">
+          Địa chỉ
+        </h2>
+
+        <address
+          class="mt-4 not-italic text-muted"
+        >
           128 Nguyễn Văn Cừ, Phường An Hòa<br />
           Cần Thơ
         </address>
+
       </div>
+
     </div>
 
-    <p>© 2026 Vựa. Bài thực hành môn Thiết kế Web.</p>
+
+    <!-- COPYRIGHT -->
+
+    <div
+      class="border-t border-line dark:border-line-invert"
+    >
+
+      <p
+        class="mx-auto max-w-7xl px-5 py-6 text-sm text-muted"
+      >
+        © 2026 Coffee Manager. Bài thực hành môn Thiết kế Web.
+      </p>
+
+    </div>
+
   </footer>
+
+
+  <!-- =========================================================
+       BACK TO TOP
+       ========================================================= -->
+
+  <button
+    type="button"
+    id="nut-len-dau"
+    class="to-top fixed bottom-6 right-6 z-30 grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-xl text-white shadow-lg transition-opacity duration-300"
+    aria-label="Lên đầu trang"
+  >
+
+    <span aria-hidden="true">
+      ↑
+    </span>
+
+  </button>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+       main.js là điểm khởi động duy nhất.
+       ========================================================= -->
+
+  <script
+    type="module"
+    src="./js/main.js"
+  ></script>
 
 </body>
 </html>
